@@ -2,6 +2,7 @@
 const u = (id, w = 800) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=70`
 // Photos from the project's own "home tour" folder (Dwarka renders), so nothing looks foreign.
 const H = (name) => encodeURI(`/images/home tour/${name}`)
+const P = (name) => encodeURI(`/images/home tour/Property-1/${name}`)
 
 export const NEEDS = ['Buy', 'Sell', 'Rent', 'DDA plot / flat', 'Commercial plot', 'Land in L-Zone', 'Society membership (L-Zone)', 'Home loan', 'Legal help', 'Site visit', 'Consultation', 'Refer a client']
 export const ICONS = ['pin', 'tag', 'eye', 'home', 'check', 'shield', 'phone', 'mail', 'building', 'key', 'badge', 'plot', 'clock', 'bank', 'gift', 'users', 'file']
@@ -19,7 +20,7 @@ export const defaults = {
     heroEyebrow: 'Dwarka · Delhi NCR',
     heroTitle: 'PANDIT ESTATE\nYour Trusted Dwarka\nProperty Partner',
     heroSub: 'DDA flats, society flats, plots and rentals in Dwarka, with 25+ years of local experience.',
-    heroSlides: ['/images/hero/hero-1.jpg', '/images/hero/hero-2.jpg', '/images/hero/hero-3.jpg', '/images/hero/hero-4.jpg'],
+    heroSlides: ['/images/hero/hero-2.jpg', '/images/hero/hero-3.jpg', '/images/hero/property-living-room.webp', '/images/hero/hero-4.jpg', '/images/hero/property-bedroom.webp'],
     dealsIn: ['DDA Flats', 'Society Flats', 'Commercial Plots', 'Land in L-Zone', 'DDA Plots', 'SFS Flats', 'L-Zone Membership'],
     propertyTypes: ['DDA Flat', 'SFS Flat', 'Society Flat', 'DDA Plot', 'Residential Plot', 'Commercial Plot', 'Land in L-Zone', 'Society Membership (L-Zone)', 'Apartment / Flat', 'Builder Floor', 'Independent House / Villa', 'Penthouse', 'Studio Apartment', 'Commercial Shop', 'Office Space', 'Showroom', 'Warehouse / Godown', 'PG / Co-living', 'Farmhouse'],
     budgets: ['Under ₹25 Lac', '₹25 – 50 Lac', '₹50 Lac – 1 Cr', '₹1 – 2 Cr', '₹2 – 5 Cr', '₹5 Cr+'],
@@ -65,6 +66,14 @@ export const defaults = {
     title: 'Featured Dwarka Properties',
     sub: 'Hand-picked properties across Dwarka, verified by our team.',
     items: [
+      {
+        slug: 'luxury-4-bhk-builder-floor-sector-17', price: 'Price on request', title: 'Luxury 4 BHK Builder Floor', location: 'Sector 17, Dwarka', beds: 4, baths: 0, sqft: 2250, floor: 'Middle floor', facing: '', furnishing: 'Fully furnished', status: '', tag: 'DDA Approved', kind: 'sale', active: true,
+        image: P('PROP-4.webp'),
+        gallery: [P('PROP-4.webp'), P('PROP- 1.webp'), P('PROP- 2.webp'), P('PROP- 3.webp'), P('PROP- 5.webp')],
+        description: 'Experience refined living in this beautifully designed, fully furnished 4 BHK residence, situated in a well-maintained gated community in Dwarka, Sector 17.\n\nSpacious bedrooms, a comfortable living area, a modern kitchen and well-designed bathrooms make this home ideal for families who want comfort, privacy and convenience.',
+        highlights: ['Spacious 250 sq. yard plot', 'Premium 4 BHK configuration', 'Middle floor', 'Fully furnished', 'Elegant interiors and quality fittings', 'Spacious bedrooms and comfortable living area', 'Modern kitchen and well-designed bathrooms', 'Gated community with a secure residential environment'],
+        nearby: ['Dwarka Sector 12 Metro Station', 'Vegas Mall, Sector 14', 'Dwarka Sector 11 & 12 markets', 'Reputed schools and educational institutions', 'Hospitals and healthcare facilities', 'Parks, sports facilities and daily conveniences', 'Smooth connectivity to Dwarka Expressway and major roads'],
+      },
       { price: '₹ 1.25 Cr', title: '3 BHK Society Flat', location: 'Sector 10, Dwarka', beds: 3, baths: 3, sqft: 1450, floor: '5th of 9', facing: 'East', furnishing: 'Semi-furnished', status: 'Ready to Move', tag: 'Verified', kind: 'sale', active: true, image: H('Moderin living room.jpg') },
       { price: '₹ 85 Lac', title: '2 BHK DDA Flat', location: 'Sector 12, Dwarka', beds: 2, baths: 2, sqft: 950, floor: '2nd of 4', facing: 'North', furnishing: 'Unfurnished', status: 'Ready to Move', tag: 'Hot Deal', kind: 'sale', active: true, image: H('modern kitchern.jpg') },
       { price: '₹ 2.4 Cr', title: '4 BHK Luxury Penthouse', location: 'Sector 22, Dwarka', beds: 4, baths: 4, sqft: 2600, floor: 'Top floor', facing: 'West', furnishing: 'Fully furnished', status: 'Ready to Move', tag: 'Premium', kind: 'sale', active: true, image: H('modern baclony.jpg') },

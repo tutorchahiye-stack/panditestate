@@ -10,7 +10,8 @@ if (path === '/admin') {
   // Admin code and styles load only on /admin, so visitors download a lighter site.
   import('./Admin.jsx').then(({ default: Admin }) => root.render(<Admin />))
 } else {
-  const post = /^\/blog\/([^/]+)$/.exec(path)
-  const page = post ? 'post' : path === '/blog' ? 'blog' : 'home'
+  const post = /^\/blog\/([^/]+)$/.exec(path) || /^\/property\/([^/]+)$/.exec(path)
+  const kind = /^\/property\//.test(path) ? 'property' : 'post'
+  const page = post ? kind : path === '/blog' ? 'blog' : 'home'
   root.render(<ContentProvider><App page={page} slug={post ? decodeURIComponent(post[1]) : ''} /></ContentProvider>)
 }

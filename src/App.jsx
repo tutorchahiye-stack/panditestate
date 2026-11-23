@@ -316,7 +316,7 @@ function Listings() {
             </div>
             <div className="pbody">
               <div className="prow"><strong>{p.price}</strong>{p.sqft ? <span className="area">{Number(p.sqft).toLocaleString('en-IN')} sq.ft</span> : null}</div>
-              <h3>{p.title}</h3>
+              <h3><a href={propUrl(p)}>{p.title}</a></h3>
               <small className="loc"><Ic n="pin" size={14} /> {p.location}</small>
               <ul className="specs">
                 {p.beds ? <li><b>{p.beds}</b> Beds</li> : null}{p.baths ? <li><b>{p.baths}</b> Baths</li> : null}
@@ -325,12 +325,126 @@ function Listings() {
               <div className="furn">{p.furnishing}</div>
               <div className="pact">
                 <button className="btn xs" onClick={() => enquire({ title: `${p.title}, ${p.location}`, need: p.kind === 'rent' ? 'Rent' : 'Buy', source: `Property: ${p.title}, ${p.location} (${p.price})` })}>Enquire Now</button>
-                <button className="btn xs ghost" onClick={() => enquire({ title: `${p.title}, ${p.location}`, need: 'Site visit', source: `Property visit: ${p.title}, ${p.location} (${p.price})`, kind: 'visit' })}>Book Visit</button>
+                <a className="btn xs ghost" href={propUrl(p)}>View Details</a>
               </div>
             </div>
           </Item>
         ))}
       </Group>
+    </section>
+  )
+}
+
+/* ---------- property detail page: /property/<slug> ---------- */
+const propSlug = (p) => p.slug || `${p.title}-${p.location}`.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+const propUrl = (p) => `/property/${encodeURIComponent(propSlug(p))}`
+
+function PropertyInquiry({ p }) {
+  const { site } = useContent()
+  const [need, setNeed] = useState(p.kind === 'rent' ? 'Rent' : 'Buy')
+  const [state, setState] = useState('form') // form | sending | done | error
+  const formRef = useRef(null)
+  const title = `${p.title}, ${p.location}`
+  const lead = useLeadForm({ title, source: `Property page: ${title} (${p.price})` })
+
+  useEffect(() => () => lead.flush(formRef.current), []) // keep partial entries if the visitor leaves
+
+  const submit = async (e) => {
+    e.preventDefault()
+    setState('sending')
+    setState((await lead.submit(e.currentTarget)) ? 'done' : 'error')
+  }
+  if (state === 'done') {
+    return (
+      <div className="pd-card thanks">
+        <div className="tick"><Ic n="check" size={30} /></div>
+        <h3>Thank you!</h3>
+        <p>Your request is received. We will call you shortly about <b>{title}</b>.</p>
+      </div>
+    )
+  }
+  return (
+    <div className="pd-card">
+      <form ref={formRef} onSubmit={submit} onChange={lead.onChange}>
+        <span className="eyebrow">Enquire about this property</span>
+        <h3>{p.title}</h3>
+        <p className="msub">Share your details and we will call you back within 30 minutes.</p>
+        <input type="hidden" name="kind" value={need === 'Site visit' ? 'visit' : 'enquiry'} />
+        <input name="name" required placeholder="Your name" />
+        <input name="phone" required type="tel" pattern="[0-9+ ]{10,15}" placeholder="Mobile number" />
+        <select name="need" value={need} onChange={(e) => setNeed(e.target.value)}>
+          {NEEDS.map((o) => <option key={o}>{o}</option>)}
+        </select>
+        <textarea name="message" rows="3" placeholder="Anything specific? (optional)" />
+        {state === 'error' && <p className="err">Could not send right now. Please call us on {site.phone}.</p>}
+        <button className="btn pd-submit" disabled={state === 'sending'}>{state === 'sending' ? 'Sending…' : 'Request Callback'}</button>
+      </form>
+      <div className="pd-alt">
+        <a className="btn ghost" href={tel(site.phone)}>Call {site.phone}</a>
+        <a className="btn wa-b" href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noreferrer">WhatsApp</a>
+      </div>
+    </div>
+  )
+}
+
+function PropertyPage({ slug }) {
+  const { properties, site } = useContent()
+  const p = properties.items.filter((x) => x.active !== false).find((x) => propSlug(x) === slug)
+  const [idx, setIdx] = useState(0)
+  useSeo({
+    title: p ? `${p.title}, ${p.location} | ${site.name}` : `Property not found | ${site.name}`,
+    description: p ? (p.description || `${p.title} in ${p.location}. ${p.price}.`).slice(0, 160) : '',
+    image: p?.image,
+  })
+  if (!p) {
+    return <section className="sec center"><h2>Property not found</h2><p className="muted-p">It may have been sold or removed.</p><a href="/#listings" className="btn">See all properties</a></section>
+  }
+  const gallery = (p.gallery?.length ? p.gallery : [p.image]).filter(Boolean)
+  const main = gallery[idx] || gallery[0]
+  const specs = [
+    p.beds && ['Bedrooms', p.beds], p.baths && ['Bathrooms', p.baths],
+    p.sqft && ['Area', `${Number(p.sqft).toLocaleString('en-IN')} sq.ft`], p.floor && ['Floor', p.floor],
+    p.facing && ['Facing', p.facing], p.furnishing && ['Furnishing', p.furnishing], p.status && ['Status', p.status],
+  ].filter(Boolean)
+  const paras = (p.description || '').split('\n').filter((t) => t.trim())
+  const highlights = (p.highlights || []).filter((t) => t && t.trim())
+  const nearby = (p.nearby || []).filter((t) => t && t.trim())
+  return (
+    <section className="sec pd">
+      <a href="/#listings" className="back">← All properties</a>
+      <div className="pd-grid">
+        <div className="pd-main">
+          <div className="pd-hero"><Photo src={main} alt={`${p.title}, ${p.location}`} className="bld" /></div>
+          {gallery.length > 1 && (
+            <div className="pd-thumbs">
+              {gallery.map((g, i) => (
+                <button key={g + i} type="button" className={i === idx ? 'on' : ''} onClick={() => setIdx(i)} aria-label={`Show photo ${i + 1}`}>
+                  <Photo src={g} alt="" className="bld" />
+                </button>
+              ))}
+            </div>
+          )}
+          <div className="pd-head">
+            {p.tag && <span className="tag t0">{p.tag}</span>}
+            <h1>{p.title}</h1>
+            <p className="loc"><Ic n="pin" size={15} /> {p.location}</p>
+            <div className="pd-price">{p.price}</div>
+          </div>
+          {specs.length > 0 && (
+            <ul className="pd-specs">{specs.map(([k, v]) => <li key={k}><small>{k}</small><b>{v}</b></li>)}</ul>
+          )}
+          {paras.length > 0 && <div className="pd-block"><h2>About this property</h2>{paras.map((t, i) => <p key={i}>{t}</p>)}</div>}
+          {highlights.length > 0 && (
+            <div className="pd-block"><h2>Property highlights</h2><ul className="pd-list">{highlights.map((t, i) => <li key={t + i}><Ic n="check" size={16} /> {t}</li>)}</ul></div>
+          )}
+          {nearby.length > 0 && (
+            <div className="pd-block"><h2>Location &amp; connectivity</h2><ul className="pd-list">{nearby.map((t, i) => <li key={t + i}><Ic n="pin" size={16} /> {t}</li>)}</ul></div>
+          )}
+        </div>
+        <aside className="pd-side">
+          <PropertyInquiry p={p} />
+        </aside>
+      </div>
     </section>
   )
 }
@@ -917,7 +1031,7 @@ export default function App({ page = 'home', slug = '' }) {
   return (
     <Enquiry.Provider value={setModal}>
       <Nav />
-      {page === 'blog' ? <BlogPage /> : page === 'post' ? <PostPage slug={slug} /> : (
+      {page === 'blog' ? <BlogPage /> : page === 'post' ? <PostPage slug={slug} /> : page === 'property' ? <PropertyPage slug={slug} /> : (
         <><Hero /><About /><Services /><Listings /><Stats /><Why /><Loans /><Referral /><Partners /><Areas /><Blog /><Testimonials /><FAQ /><Contact /><MapSection /></>
       )}
       <Footer />
