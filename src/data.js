@@ -103,7 +103,6 @@ export const defaults = {
       },
       { price: '₹ 65 Lac', title: '2 BHK SFS Flat', location: 'Sector 19, Dwarka', beds: 2, baths: 2, sqft: 880, floor: '3rd of 7', facing: 'East', furnishing: 'Semi-furnished', status: 'Under Construction', tag: 'New Launch', kind: 'sale', active: true, image: H('guest bedroom.jpg') },
       { price: '₹ 1.1 Cr', title: '3 BHK Independent Floor', location: 'Sector 7, Dwarka', beds: 3, baths: 3, sqft: 1600, floor: 'Ground', facing: 'North-East', furnishing: 'Semi-furnished', status: 'Ready to Move', tag: 'Verified', kind: 'sale', active: true, image: H('Modern dinig area.jpg') },
-      { price: '₹ 45,000 / mo', title: '3 BHK for Rent', location: 'Sector 11, Dwarka', beds: 3, baths: 2, sqft: 1350, floor: '4th of 8', facing: 'South', furnishing: 'Fully furnished', status: 'Available Now', tag: 'For Rent', kind: 'rent', active: true, image: H('luxury master room.jpg') },
     ],
   },
   about: {
