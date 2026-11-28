@@ -7,7 +7,7 @@
     "node": ">=20.12"
   },
   "scripts": {
-    "dev": "concurrently -k -n web,api \"vite\" \"node server/index.js --dev\"",
+    "dev": "concurrently -k -n web,api \"vite\" \"node --watch-path=server --watch-path=src/data.js server/index.js --dev\"",
     "build": "vite build",
     "start": "node server/index.js",
     "preview": "vite preview"
