@@ -240,27 +240,30 @@ export function createCore(storage) {
   /** Uploads, robots.txt, sitemap.xml and the app's HTML (with SEO tags + inlined content). */
   async function page(req, res, url, readHtml) {
     const p = url.pathname
+    // Vercel's CDN keeps public pages for 60s and serves a stale copy while refreshing,
+    // so most visits never run the function or read Supabase (free-tier friendly).
+    const CDN = { 'Vercel-CDN-Cache-Control': 's-maxage=60, stale-while-revalidate=86400' }
     if (p.startsWith('/uploads/')) {
       const name = path.basename(decodeURIComponent(p))
       const buf = /^[\w-]+\.(jpg|png|webp|gif)$/.test(name) ? await storage.getUpload(name) : null
       if (!buf) { res.writeHead(404); return res.end() }
-      res.writeHead(200, { 'Content-Type': MIME[path.extname(name)], 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'public, max-age=31536000, immutable' })
+      res.writeHead(200, { 'Content-Type': MIME[path.extname(name)], 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'public, max-age=31536000, immutable', 'Vercel-CDN-Cache-Control': 'max-age=31536000' })
       return res.end(buf)
     }
     const c = await content()
     const o = origin(req, c)
     if (p === '/robots.txt') {
-      res.writeHead(200, { 'Content-Type': 'text/plain' })
+      res.writeHead(200, { 'Content-Type': 'text/plain', ...CDN })
       return res.end(`User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\n\nSitemap: ${o}/sitemap.xml\n`)
     }
     if (p === '/sitemap.xml') {
       const urls = [[o + '/', new Date().toISOString().slice(0, 10)], [o + '/blog', ''], ...c.blogs.items.filter((x) => x.published !== false).map((x) => [`${o}/blog/${x.slug}`, x.date])]
-      res.writeHead(200, { 'Content-Type': 'application/xml' })
+      res.writeHead(200, { 'Content-Type': 'application/xml', ...CDN })
       return res.end(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, d]) => `  <url><loc>${esc(u)}</loc>${d ? `<lastmod>${esc(d)}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`)
     }
     const html = await readHtml()
     if (!html) { res.writeHead(404); return res.end('Run "npm run build" first.') }
-    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' })
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache', ...CDN })
     return res.end(injectHead(html, c, o, p))
   }
 

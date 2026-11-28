@@ -2,5 +2,9 @@
   "buildCommand": "npm run build && node scripts/vercel-prep.js",
   "outputDirectory": "dist",
   "functions": { "api/page.js": { "includeFiles": "dist/app.html" } },
+  "headers": [
+    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
+    { "source": "/images/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }] }
+  ],
   "rewrites": [{ "source": "/api/(.*)", "destination": "/api/router?p=$1" }, { "source": "/((?!api/).*)", "destination": "/api/page?p=/$1" }]
 }
