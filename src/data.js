@@ -3,6 +3,9 @@ const u = (id, w = 800) => `https://images.unsplash.com/photo-${id}?auto=format&
 // Photos from the project's own "home tour" folder (Dwarka renders), so nothing looks foreign.
 const H = (name) => encodeURI(`/images/home tour/${name}`)
 const P = (name) => encodeURI(`/images/home tour/Property-1/${name}`)
+const P2 = (n) => encodeURI(`/images/home tour/Property-2/prop-${n}.webp`)
+const P3 = (n) => encodeURI(`/images/home tour/Property-3/prop-${n}.webp`)
+const P4 = (n) => encodeURI(`/images/home tour/Property-4/prop-${n}.webp`)
 
 export const NEEDS = ['Buy', 'Sell', 'Rent', 'DDA plot / flat', 'Commercial plot', 'Land in L-Zone', 'Society membership (L-Zone)', 'Home loan', 'Legal help', 'Site visit', 'Consultation', 'Refer a client']
 export const ICONS = ['pin', 'tag', 'eye', 'home', 'check', 'shield', 'phone', 'mail', 'building', 'key', 'badge', 'plot', 'clock', 'bank', 'gift', 'users', 'file']
@@ -67,16 +70,37 @@ export const defaults = {
     sub: 'Hand-picked properties across Dwarka, verified by our team.',
     items: [
       {
-        slug: 'luxury-4-bhk-builder-floor-sector-17', price: 'Price on request', title: 'Luxury 4 BHK Builder Floor', location: 'Sector 17, Dwarka', beds: 4, baths: 0, sqft: 2250, floor: 'Middle floor', facing: '', furnishing: 'Fully furnished', status: '', tag: 'DDA Approved', kind: 'sale', active: true,
+        slug: 'luxury-4-bhk-builder-floor-sector-17', price: '₹ 5.10 Cr', title: 'Luxury 4 BHK Builder Floor', location: 'Sector 17, Dwarka', beds: 4, baths: 0, sqft: 2250, floor: 'Middle floor', facing: '', furnishing: 'Fully furnished', status: '', tag: 'DDA Approved', kind: 'sale', active: true,
         image: P('PROP-4.webp'),
         gallery: [P('PROP-4.webp'), P('PROP- 1.webp'), P('PROP- 2.webp'), P('PROP- 3.webp'), P('PROP- 5.webp')],
         description: 'Experience refined living in this beautifully designed, fully furnished 4 BHK residence, situated in a well-maintained gated community in Dwarka, Sector 17.\n\nSpacious bedrooms, a comfortable living area, a modern kitchen and well-designed bathrooms make this home ideal for families who want comfort, privacy and convenience.',
         highlights: ['Spacious 250 sq. yard plot', 'Premium 4 BHK configuration', 'Middle floor', 'Fully furnished', 'Elegant interiors and quality fittings', 'Spacious bedrooms and comfortable living area', 'Modern kitchen and well-designed bathrooms', 'Gated community with a secure residential environment'],
         nearby: ['Dwarka Sector 12 Metro Station', 'Vegas Mall, Sector 14', 'Dwarka Sector 11 & 12 markets', 'Reputed schools and educational institutions', 'Hospitals and healthcare facilities', 'Parks, sports facilities and daily conveniences', 'Smooth connectivity to Dwarka Expressway and major roads'],
       },
-      { price: '₹ 1.25 Cr', title: '3 BHK Society Flat', location: 'Sector 10, Dwarka', beds: 3, baths: 3, sqft: 1450, floor: '5th of 9', facing: 'East', furnishing: 'Semi-furnished', status: 'Ready to Move', tag: 'Verified', kind: 'sale', active: true, image: H('Moderin living room.jpg') },
-      { price: '₹ 85 Lac', title: '2 BHK DDA Flat', location: 'Sector 12, Dwarka', beds: 2, baths: 2, sqft: 950, floor: '2nd of 4', facing: 'North', furnishing: 'Unfurnished', status: 'Ready to Move', tag: 'Hot Deal', kind: 'sale', active: true, image: H('modern kitchern.jpg') },
-      { price: '₹ 2.4 Cr', title: '4 BHK Luxury Penthouse', location: 'Sector 22, Dwarka', beds: 4, baths: 4, sqft: 2600, floor: 'Top floor', facing: 'West', furnishing: 'Fully furnished', status: 'Ready to Move', tag: 'Premium', kind: 'sale', active: true, image: H('modern baclony.jpg') },
+      {
+        slug: '3-bhk-luxury-builder-floor-sector-8-b-block', price: '₹ 3.25 Cr', title: '3 BHK Luxury Builder Floor', location: 'Sector 8, B Block, Dwarka', beds: 3, baths: 0, sqft: 1890, floor: 'Upper ground floor', facing: 'Airport runway', furnishing: 'Luxury interiors', status: 'Duplex option available', tag: 'Luxury', kind: 'sale', active: true,
+        image: P2(2),
+        gallery: [2, 16, 4, 3, 5, 9, 10, 14, 15, 13, 8, 6, 1, 7, 11, 12].map(P2),
+        description: 'A beautifully crafted 3 BHK builder floor in one of Dwarka’s sought-after residential pockets, designed with a classy, sophisticated luxury interior and premium finishes throughout.\n\n210 Sq. Yards | Upper Ground Floor | Airport Runway Facing',
+        highlights: ['3 BHK Builder Floor', '210 Sq. Yards', 'Upper Ground Floor Available', 'Classy Luxury Interior Work', 'Airport Runway Facing', 'Spacious & Well-Planned Layout', 'Premium Residential Location', 'Duplex Option Also Available'],
+        nearby: ['Dwarka Sector 8 Metro Station', 'Dwarka Sector 9 & Sector 10', 'Dwarka Sector 7 Market', 'IGI Airport', 'Yashobhoomi / Dwarka Sector 25', 'Dwarka Expressway', 'Pacific D21 Mall & Vegas Mall', 'Top Schools, Hospitals & Daily-Need Markets'],
+      },
+      {
+        slug: '3-bhk-vrindavan-apartments-sector-6', price: '₹ 2.84 Cr', title: '3 BHK Apartment, Vrindavan Apartments', location: 'Sector 6, Dwarka', beds: 3, baths: 3, sqft: 0, floor: '3rd floor', facing: 'Sun', furnishing: '', status: 'Two balconies', tag: 'Society Flat', kind: 'sale', active: true,
+        image: P3(1),
+        gallery: [1, 11, 9, 2, 4, 5, 3, 6, 8, 10, 7, 12].map(P3),
+        description: 'Looking for a well-located residential apartment in Dwarka? Here’s an excellent opportunity to own a beautiful 3 BHK apartment in the sought-after Vrindavan Apartments, Sector 6, Dwarka, New Delhi.\n\nA great residential option for families looking for comfort, sunlight, ventilation and a prime Dwarka location.',
+        highlights: ['Spacious 3 BHK + 3 Toilets', 'Located on the 3rd Floor', 'Two Well-Ventilated Balconies', 'Proper Sun-Facing Apartment', 'Ample Natural Light & Ventilation', 'Comfortable Layout & Family-Friendly Living'],
+        nearby: ['Sector 6 Market – Shopping & Daily Conveniences', 'Dwarka Sector 5 & Sector 10 Markets', 'Nearby Schools & Educational Institutions', 'Hospitals & Healthcare Facilities', 'Parks & Green Spaces', 'Easy Access to Dwarka’s Main Roads', 'Convenient Connectivity to Metro Stations'],
+      },
+      {
+        slug: '3-bhk-ultra-lavish-builder-floor-sector-19b', price: '₹ 4 Cr', title: '3 BHK Ultra-Lavish Builder Floor', location: 'Sector 19B, Dwarka', beds: 3, baths: 0, sqft: 1890, floor: 'Middle floor', facing: '', furnishing: 'Ultra-lavish interiors', status: '', tag: 'DDA Approved', kind: 'sale', active: true,
+        image: P4(2),
+        gallery: [2, 5, 3, 13, 15, 12, 6, 8, 10, 14, 16, 9, 11, 7, 1, 4].map(P4),
+        description: 'Luxury living at its finest. Presenting an exquisite 3 BHK DDA-approved ultra-lavish builder floor in one of Dwarka’s premium residential locations, Sector 19B.\n\nA perfect combination of luxury, comfort, connectivity and an exclusive address.',
+        highlights: ['Location: Dwarka, Sector 19B', 'Configuration: 3 BHK', 'Plot Size: 210 Sq. Yards', 'Floor: Middle Floor', 'DDA-Approved Property', 'Category: Premium Builder Floor', 'Interiors: Ultra-Lavish & Premium Finish'],
+        nearby: ['Close to Bharat Vandana Park', 'Near The Omaxe State, Sector 19B', 'Close to Yashobhoomi Convention Centre (IICC)', 'Excellent connectivity to Dwarka Expressway & UER-II', 'Convenient access to IGI Airport', 'Easy connectivity to Dwarka Metro Stations', 'Close to reputed schools, hospitals, shopping and lifestyle destinations'],
+      },
       { price: '₹ 65 Lac', title: '2 BHK SFS Flat', location: 'Sector 19, Dwarka', beds: 2, baths: 2, sqft: 880, floor: '3rd of 7', facing: 'East', furnishing: 'Semi-furnished', status: 'Under Construction', tag: 'New Launch', kind: 'sale', active: true, image: H('guest bedroom.jpg') },
       { price: '₹ 1.1 Cr', title: '3 BHK Independent Floor', location: 'Sector 7, Dwarka', beds: 3, baths: 3, sqft: 1600, floor: 'Ground', facing: 'North-East', furnishing: 'Semi-furnished', status: 'Ready to Move', tag: 'Verified', kind: 'sale', active: true, image: H('Modern dinig area.jpg') },
       { price: '₹ 45,000 / mo', title: '3 BHK for Rent', location: 'Sector 11, Dwarka', beds: 3, baths: 2, sqft: 1350, floor: '4th of 8', facing: 'South', furnishing: 'Fully furnished', status: 'Available Now', tag: 'For Rent', kind: 'rent', active: true, image: H('luxury master room.jpg') },
